@@ -1,0 +1,44 @@
+# Exported from Render on 2025-11-21T12:30:45Z
+version: "1"
+projects:
+- name: My project
+  environments:
+  - name: Production
+    services:
+    - type: web
+      name: n8n-personal
+      runtime: image
+      image:
+        url: docker.n8n.io/n8nio/n8n:latest
+      plan: free
+      envVars:
+      - key: N8N_BASIC_AUTH_USER
+        sync: false
+      - key: N8N_BASIC_AUTH_PASSWORD
+        sync: false
+      - key: N8N_BASIC_AUTH_ACTIVE
+        sync: false
+      - key: WEBHOOK_URL
+        sync: false
+      - key: N8N_PORT
+        sync: false
+      - key: DB_TYPE
+        sync: false
+      - key: DB_POSTGRESDB_PORT
+        sync: false
+      - key: DB_POSTGRESDB_HOST
+        sync: false
+      - key: DATABASE_URL
+        sync: false
+      - key: N8N_ENCRYPTION_KEY
+        sync: false
+      - key: N8N_HOST
+        sync: false
+      - key: DB_POSTGRESDB_PASSWORD
+        sync: false
+      - key: DB_POSTGRESDB_USER
+        sync: false
+      - key: DB_POSTGRESDB_DATABASE
+        sync: false
+      region: frankfurt
+      autoDeployTrigger: commit
